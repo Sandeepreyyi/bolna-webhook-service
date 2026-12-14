@@ -83,7 +83,7 @@ A call can have multiple event records, while only one current call record is ma
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Sandeepreyyi/bolna-webhook-service.git
 cd bolna-webhook-service
 ```
 
