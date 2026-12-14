@@ -86,6 +86,9 @@ A call can have multiple event records, while only one current call record is ma
 git clone https://github.com/Sandeepreyyi/bolna-webhook-service.git
 cd bolna-webhook-service
 ```
+OR
+
+**Note:** Cloning the GitHub repository is not required to run the application when using the submitted ZIP file. The GitHub repository is provided for code review and commit history.
 
 ### Step 2: Create a Virtual Environment
 
