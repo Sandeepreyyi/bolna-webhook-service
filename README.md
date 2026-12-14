@@ -442,6 +442,8 @@ The following improvements can make the service more robust and production-ready
 11. **Retry and Failure Handling**
 
     - Introduce retry policies and dead-letter handling for failed webhook processing.
+12. **Audit Trail:**
+    -  Implement a dedicated audit trail table to maintain a complete history of call status changes, including previous status, new status, event timestamp, and event details.
 
 ## 11. Known Gaps and Limitations
 
