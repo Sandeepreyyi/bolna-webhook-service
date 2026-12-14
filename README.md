@@ -242,7 +242,17 @@ Example: Call already failed
 
 ```json
 {
-  "message": "This call has already been failed. Its status cannot be changed by subsequent webhook events."
+  "message": "This call has already failed. Its status cannot be changed by subsequent webhook events."
+}
+```
+
+**Validation Error – HTTP 422:**
+
+The API returns the actual validation message for an invalid or missing request field.
+
+```json
+{
+  "message": "Field required"
 }
 ```
 
@@ -272,7 +282,7 @@ GET /calls/call_001
 
 ```json
 {
-  "detail": "Call not found"
+  "message": "Call not found"
 }
 ```
 
@@ -338,7 +348,7 @@ The test fixture:
 5. Removes test tables after the fixture completes.
 6. Disposes of the test engine.
 
-The test suite previously completed successfully with **13 passed tests**. Run it again to verify the latest version.
+The latest test run completed successfully with **13 passed tests**.
 
 ## 9. Key Design Decisions
 
@@ -419,31 +429,23 @@ The following improvements can make the service more robust and production-ready
 
    - Validate webhook signatures to ensure events originate from the trusted provider.
 
-6. **Global Exception Handling**
+6. **Global Unhandled Exception Handling**
+   - Add centralized handling for unexpected server-side exceptions and consistent error logging.
 
-   - Implement centralized exception handling to provide consistent error responses and logging across the application.
-
-7. **Custom Validation Exception Handler**
-
-   - Implement a global `RequestValidationError` handler to return consistent and structured validation error responses.
-
-8. **Authenticated Swagger Documentation**
-
+7. **Authenticated Swagger Documentation**
    - Protect Swagger UI and API documentation endpoints with username and password authentication.
 
-9. **API Versioning**
-
+8. **API Versioning**
    - Introduce API versioning, such as `/api/v1/`, to support future API changes without breaking existing clients.
 
-10. **Observability**
+9. **Observability**
+   - Introduce structured logging, monitoring, and error tracking.
 
-    - Introduce structured logging, monitoring, and error tracking.
-
-11. **Retry and Failure Handling**
-
+10. **Retry and Failure Handling**
     - Introduce retry policies and dead-letter handling for failed webhook processing.
-12. **Audit Trail:**
-    -  Implement a dedicated audit trail table to maintain a complete history of call status changes, including previous status, new status, event timestamp, and event details.
+
+11. **Audit Trail**
+    - Implement a dedicated audit trail table to maintain a complete history of call status changes, including previous status, new status, event timestamp, and event details.
 
 ## 11. Known Gaps and Limitations
 
@@ -453,16 +455,15 @@ The following improvements can make the service more robust and production-ready
 - Reusing an existing `event_id` with a different `call_id` is not explicitly rejected.
 - The lifecycle transition rules may need adjustment based on the provider's actual event contract.
 - Webhook signature verification is not implemented.
-- Global exception handling and custom validation exception handling are not fully implemented.
+- Unexpected server-side exception handling is not fully implemented.
 - Swagger documentation is not protected by username and password authentication.
 - API versioning is not implemented.
 - Retry policies and dead-letter handling are not implemented.
 
 These limitations are documented as potential improvements and are outside the current assignment implementation scope.
 
+## 12. Requirement Clarifications
 
-##  Requirement Clarifications
+### Failed Call Retry Handling
 
-Failed Call Retry Handling
-
-The requirements do not specify whether a failed call can be restarted. Therefore, both completed and failed are treated as terminal states, and retries require a new call_id.
+The requirements do not specify whether a failed call can be restarted. Therefore, both `completed` and `failed` are treated as terminal states, and retries require a new `call_id`.
