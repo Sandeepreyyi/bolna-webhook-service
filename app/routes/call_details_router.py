@@ -5,12 +5,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.session import get_db
 from app.models.call_records import CallRecord
-from app.schemas.call import CallResponse
+from app.schemas.call import CallResponse, CallWebhookErrorResponse
 
 router = APIRouter(prefix="/calls",tags=["Calls"])
 
 
-@router.get("/{call_id}",response_model=CallResponse)
+@router.get("/{call_id}",response_model=CallResponse, responses = {
+        400: {
+            "model": CallWebhookErrorResponse,
+            "description": "Bad Request"
+        },
+        404: {
+            "model": CallWebhookErrorResponse,
+            "description": "Call not found"
+        },
+})
 async def get_call_status(
     call_id: str,
     db: AsyncSession = Depends(get_db)

@@ -17,6 +17,10 @@ responses = {
     400: {
         "model": CallWebhookErrorResponse,
         "description": "Duplicate event or invalid call state"
+    },
+    422: {
+        "model": CallWebhookErrorResponse,
+        "description": "Validation Error"
     }
 }
 )
