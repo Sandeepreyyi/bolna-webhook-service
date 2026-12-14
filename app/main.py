@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 import logging
-
+from fastapi.exceptions import RequestValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import settings
 from app.database.session import get_db
@@ -56,6 +56,16 @@ async def database_health(db: AsyncSession = Depends(get_db)):
             detail="Database is unavailable"
         )
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request, exc):
+    errors = exc.errors()
+
+    return JSONResponse(
+        status_code=422,
+        content={
+            "message": errors[0]["msg"]
+        }
+    )
 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(
