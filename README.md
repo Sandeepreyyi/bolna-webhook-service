@@ -457,3 +457,10 @@ The following improvements can make the service more robust and production-ready
 - Retry policies and dead-letter handling are not implemented.
 
 These limitations are documented as potential improvements and are outside the current assignment implementation scope.
+
+
+##  Requirement Clarifications
+
+Failed Call Retry Handling
+
+The requirements do not specify whether a failed call can be restarted. Therefore, both completed and failed are treated as terminal states, and retries require a new call_id.
